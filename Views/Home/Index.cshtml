@@ -1,0 +1,51 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Is this the right jeepney?";
+    ViewData["Splash"] = true;
+}
+<section class="hero">
+    <div class="reveal">
+        <h1>Is this the right jeepney?</h1>
+        <p class="lead">Pick where you are and where you're going, then type what the jeepney's signboard says.
+            SignSakay answers <span class="pill green">GREEN</span> board, or <span class="pill red">RED</span> don't board.</p>
+        <div class="hero-actions">
+            <a class="btn primary big" asp-controller="Check" asp-action="Index">Check a signboard</a>
+            <a class="btn big" asp-controller="Routes" asp-action="Index">See the routes</a>
+        </div>
+    </div>
+    <div class="hero-board reveal" aria-hidden="true">
+        <div class="placard big"><span id="hero-text">PUNTA - QUIAPO</span></div>
+        <div class="hero-stamp" id="hero-stamp">GREEN · BOARD</div>
+    </div>
+</section>
+
+<div class="intro-grid reveal">
+    <div class="card">
+        <h2>The problem</h2>
+        <p style="margin:0">Signboards are short: a terminal, a road, a landmark. Many jeepneys share words like <b>STA. MESA</b> or <b>TAFT</b>,
+            and the same jeepney passes you twice, going opposite ways. Boarding the wrong one costs time and fare.</p>
+    </div>
+    <div class="card">
+        <h2>How SignSakay helps</h2>
+        <p style="margin:0">It knows every jeepney that passes your starting point and which way each one is heading.
+            It finds the route that matches the signboard, then checks that it really reaches your destination. When it isn't sure, it says RED.</p>
+    </div>
+    <div class="card">
+        <h2>What you get</h2>
+        <p style="margin:0">The signboards to look for, the stops along the way with nearby landmarks, where to get off,
+            an estimated fare, and a map of your ride. @Model.RouteCount routes and @Model.PlaceCount places in Manila so far.</p>
+    </div>
+</div>
+
+<h2 class="section-title">What SignSakay tells you</h2>
+<div class="cases">
+    <div class="case"><span class="pill green">GREEN</span><h3>Board this jeepney</h3><p>Every jeepney here with this signboard takes you to your destination. If there are several, any of them works.</p></div>
+    <div class="case"><span class="pill red">RED</span><h3>Wrong side of the road</h3><p>The signboard is for jeepneys going the other way. Cross the street.</p></div>
+    <div class="case"><span class="pill red">RED</span><h3>Doesn't reach your destination</h3><p>The jeepney ends, turns off or skips your stop first. If only some jeepneys with this signboard go there, SignSakay shows which one.</p></div>
+</div>
+
+<h2 class="section-title">The jeepney map</h2>
+<div class="corridor-map">
+    <partial name="_Map" model="Model.Map" />
+    <a class="btn wide mt-s" asp-controller="Routes" asp-action="Index">See every route</a>
+</div>

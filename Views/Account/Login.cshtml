@@ -1,0 +1,15 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Admin sign in"; }
+<div class="card login-card">
+<p class="kicker">For administrators</p>
+<h1>Sign in</h1>
+<p class="small muted">Commuters don't need an account. This is only for maintaining the route data.</p>
+<form method="post" asp-action="Login" class="mt">
+    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div class="field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="username" /><span asp-validation-for="Email" class="field-error"></span></div>
+    <div class="field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="current-password" /><span asp-validation-for="Password" class="field-error"></span></div>
+    <button class="btn btn-pink">Sign in</button>
+</form>
+<a class="btn btn-ghost mt" asp-controller="Home" asp-action="Index">Back to SignSakay</a>
+</div>

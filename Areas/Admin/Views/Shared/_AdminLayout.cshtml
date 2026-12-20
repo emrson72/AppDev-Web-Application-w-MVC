@@ -1,0 +1,40 @@
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => c == name ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="~/icons/icon-192.png" />
+    <meta name="theme-color" content="#1d2433" />
+    <title>@ViewData["Title"] · SignSakay Admin</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="app">
+    <header class="topbar">
+        <a class="brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><span class="brand-board">SignSakay</span>
+            <span class="brand-sub">Admin · route data</span></a>
+        <nav class="sections">
+            <form method="post" asp-area="" asp-controller="Account" asp-action="Logout" class="inline"><button class="linky">Log out</button></form>
+        </nav>
+    </header>
+    <nav class="adminbar">
+        <a class="@Active("Dashboard")" asp-controller="Dashboard" asp-action="Index">Home</a>
+        <a class="@Active("Routes")@Active("Aliases")" asp-controller="Routes" asp-action="Index">Routes &amp; aliases</a>
+        <a class="@Active("Stops")" asp-controller="Stops" asp-action="Index">Stops &amp; landmarks</a>
+        <a class="@Active("Accounts")" asp-controller="Accounts" asp-action="Index">Admins</a>
+        <a asp-area="" asp-controller="Check" asp-action="Index">Commuter view ›</a>
+    </nav>
+    <main>
+        @if (TempData["Flash"] is string ok) { <div class="notice ok">@ok</div> }
+        @if (TempData["FlashError"] is string bad) { <div class="notice error">@bad</div> }
+        @RenderBody()
+    </main>
+    <footer class="foot">Signed in as @User.Identity?.Name</footer>
+</div>
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+@model CheckViewModel
+@using SignSakay.Services.Signboards
+@{
+    ViewData["Title"] = "Check a signboard";
+    var r = Model.Result;
+    var heads = new Dictionary<string, (string head, string hint)>
+    {
+        ["TAKES_YOU_THERE"] = ("Board this jeepney", "Every jeepney here with this signboard takes you to your destination."),
+        ["WRONG_DIRECTION"] = ("Wrong side of the road", "This jeepney is going the other way. Cross the street and wait on the other side."),
+        ["MISSES_DESTINATION"] = ("This jeepney doesn't reach your destination", "The signboard is real, but this jeepney ends, turns off or skips your stop before your destination."),
+        ["NO_MATCH"] = ("No route matches this signboard", "No jeepney passing here shows this text."),
+        ["CHECK_SPELLING"] = ("Check the spelling", "Part of the signboard looks misspelled, so SignSakay won't guess. Pick the correct signboard below."),
+        ["EMPTY_INPUT"] = ("Type the signboard", "Enter what you read on the jeepney, then press Check."),
+    };
+    string Link(string text) => Url.Action("Index", new { from = Model.From, to = Model.To, text })! + "#result";
+    string? dirNote = null;
+    if (Model.Ready)
+    {
+        var f = Model.FromStop!; var t = Model.ToStop!;
+        string ns = t.Y < f.Y - 20 ? "north" : t.Y > f.Y + 20 ? "south" : "";
+        string ew = t.X > f.X + 20 ? "east" : t.X < f.X - 20 ? "west" : "";
+        var way = (ns + (ns != "" && ew != "" ? "-" : "") + ew);
+        dirNote = $"You are going <b>{(way == "" ? "a short way" : way)}</b> from <b>{System.Net.WebUtility.HtmlEncode(f.Name)}</b> to <b>{System.Net.WebUtility.HtmlEncode(t.Name)}</b>.";
+    }
+}
+
+<div class="check-layout">
+    <div class="check-main">
+        <form method="get" asp-action="Index" id="trip-form" class="panel trip-form" autocomplete="off">
+            <h2>Where are you going?</h2>
+            <div class="fromto">
+                <label class="field"><span>Starting point</span>
+                    <select name="from" id="from" data-autosubmit>
+                        <option value="">Choose a place…</option>
+                        @foreach (var g in Model.StopGroups)
+                        {
+                            <optgroup label="@g.Key">@foreach (var s in g) { <option value="@s.StopId" selected="@(s.StopId == Model.From)">@s.Name</option> }</optgroup>
+                        }
+                    </select></label>
+                <button type="button" class="swap" id="swap" aria-label="Swap starting point and destination" title="Swap">⇅</button>
+                <label class="field"><span>Destination</span>
+                    <select name="to" id="to" data-autosubmit>
+                        <option value="">Choose a place…</option>
+                        @foreach (var g in Model.StopGroups)
+                        {
+                            <optgroup label="@g.Key">@foreach (var s in g) { <option value="@s.StopId" selected="@(s.StopId == Model.To)">@s.Name</option> }</optgroup>
+                        }
+                    </select></label>
+            </div>
+            @Html.ValidationMessage("From", new { @class = "field-error" })
+            @Html.ValidationMessage("To", new { @class = "field-error" })
+            <noscript><button class="btn mt-s">Continue</button></noscript>
+            <div class="gps-row"><button type="button" id="gps-btn" class="link-btn small" data-url="@Url.Action("Locate")">◎ Use my location as the starting point</button></div>
+            <div id="gps-msg"></div>
+            @if (Model.From != null && Model.From == Model.To)
+            {
+            }
+            else if (dirNote != null)
+            {
+                <p class="dir-note">@Html.Raw(dirNote)</p>
+            }
+            else
+            {
+                <p class="dir-note">Pick both places to continue.</p>
+            }
+
+            @if (Model.Ready)
+            {
+                <div class="guide">
+                    @if (Model.Guide.Count > 0)
+                    {
+                        <h3 style="margin-top:0">Jeepneys that take you there: look for these signboards</h3>
+                        @foreach (var g in Model.Guide)
+                        {
+                            <div class="guide-route">
+                                <span class="route-tag"><i style="background:@g.Route.Color"></i>@g.Route.Name</span>
+                                <span class="small muted">· heading to @g.Toward</span>
+                                <div class="guide-boards">
+                                    @foreach (var (text, unique) in g.Signboards)
+                                    {
+                                        <a class="mini-board @(unique ? "" : "shared")" href="@Link(text)" title="@(unique ? "Every jeepney here with this signboard takes you there" : "Some jeepneys here with this signboard don't go there")">@text</a>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        <p class="small muted" style="margin:0">Faded boards are also shown by jeepneys that don't go there, so read the whole signboard. Tap one to check it.</p>
+                    }
+                    else
+                    {
+                        <h3 style="margin-top:0">No direct jeepney</h3>
+                        <p class="small muted" style="margin:0">None of the routes in SignSakay goes from @Model.FromStop!.Name to @Model.ToStop!.Name in one ride. You would need to transfer.</p>
+                    }
+                </div>
+            }
+        </form>
+
+        <form method="get" asp-action="Index" class="panel sign-form @(Model.Ready ? "" : "locked")" id="result" autocomplete="off">
+            <input type="hidden" name="from" value="@Model.From" /><input type="hidden" name="to" value="@Model.To" />
+            <h2>What does the signboard say?</h2>
+            <div class="placard big @(string.IsNullOrWhiteSpace(Model.Text) ? "empty" : "")" id="placard"><span>@(string.IsNullOrWhiteSpace(Model.Text) ? "TYPE THE SIGNBOARD" : Model.Text.ToUpperInvariant())</span></div>
+            <div class="sign-row">
+                <input type="text" id="sign" name="text" value="@Model.Text" maxlength="120" placeholder="e.g. BACLARAN VIA TAFT" spellcheck="false"
+                       autocapitalize="characters" enterkeyhint="go" disabled="@(!Model.Ready)" aria-label="Signboard text" />
+                <button class="btn @(Model.Ready ? "primary" : "")" id="check-btn" disabled="@(!Model.Ready)">Check</button>
+            </div>
+
+            @Html.ValidationMessage("Text", new { @class = "field-error", style = "display:block;margin-top:8px" })
+            @if (r != null)
+            {
+                var (head, hint) = heads[r.Reason];
+                <div class="verdict @(r.Accepted ? "green" : "red")" role="status" data-answer="@r.Reason">
+                    <div class="verdict-head">@(r.Accepted ? "GREEN · " : "RED · ")@(r.SomeReach ? "This jeepney may not reach your destination" : head)</div>
+                    <p class="verdict-hint">@(r.SomeReach ? "Not every jeepney with this signboard goes there. Read the whole signboard: board only the one listed as \"Takes you there\"." : hint)</p>
+                </div>
+
+                @if (r.Suggestions.Count > 0)
+                {
+                    <h3>Did you mean</h3>
+                    <div class="suggest">
+                        @foreach (var s in r.Suggestions) { <a href="@Link(s.Text)">@s.Text<small>@string.Join(", ", s.Routes)</small></a> }
+                    </div>
+                }
+                else if (r.Reason == "NO_MATCH")
+                {
+                    <p class="small muted mt-s">Nothing close to this text is known at @Model.FromStop!.Name. Check the spelling, or ask the driver.</p>
+                }
+                @if (r.Unrecognised.Count > 0 && r.Reason != "CHECK_SPELLING")
+                {
+                    <p class="small muted mt-s">Not recognised and ignored: <code>@string.Join(" ", r.Unrecognised)</code></p>
+                }
+
+                @if (r.Accepted)
+                {
+                    var good = r.Trips.Where(t => t.Verdict == SignSakay.Services.Signboards.Verdict.Good).ToList();
+                    <h3>@(good.Count == 1 ? "Your trip" : $"Any of these {good.Count} jeepneys takes you there")</h3>
+                    <partial name="_Trip" model="(good[0], Model.To!.Value, false)" />
+                    @foreach (var t in good.Skip(1)) { <partial name="_Trip" model="(t, Model.To!.Value, true)" /> }
+                }
+                else if (r.SomeReach)
+                {
+                    var mine = r.Trips.Where(t => t.Verdict != SignSakay.Services.Signboards.Verdict.Wrong).ToList();   // this side of the road only
+                    <h3>Jeepneys on this side with this signboard (@mine.Count(t => t.Verdict == SignSakay.Services.Signboards.Verdict.Good) of @mine.Count go there)</h3>
+                    @foreach (var t in mine) { <partial name="_Trip" model="(t, Model.To!.Value, true)" /> }
+                }
+                else if (r.Trips.Count > 0 && r.Reason != "CHECK_SPELLING")
+                {
+                    <h3>About this jeepney</h3>
+                    @foreach (var t in r.Trips) { <partial name="_Trip" model="(t, Model.To!.Value, r.Trips.Count > 1)" /> }
+                }
+
+            }
+        </form>
+
+        <details class="panel examples" @(r == null && Model.Ready == false ? "" : "")>
+            <summary>Example signboards to try</summary>
+            <div class="chips">
+                @foreach (var e in Model.Examples)
+                {
+                    <a class="chip" href="@Url.Action("Index", new { from = e.From, to = e.To, text = e.Text })#result">
+                        <b class="@(e.Case == "GREEN" ? "g" : "")">@(e.Case == "GREEN" ? "GREEN" : e.Case == "MORE" ? "TRY" : "RED")</b>@e.Text<small>@e.FromName → @e.ToName · @e.Note</small></a>
+                }
+            </div>
+        </details>
+    </div>
+
+    <aside class="panel line-panel" id="map">
+        <h2>Map</h2>
+        <partial name="_Map" model="Model.Map" />
+    </aside>
+</div>

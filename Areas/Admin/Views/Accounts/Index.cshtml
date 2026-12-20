@@ -1,0 +1,15 @@
+@model AccountCreateViewModel
+@{ ViewData["Title"] = "Admins"; var users = (List<Microsoft.AspNetCore.Identity.IdentityUser>)ViewBag.Users; }
+<h1>Admin accounts</h1>
+<p class="small muted">Only administrators sign in. Commuters never need an account.</p>
+<div class="card">
+    @foreach (var u in users) { <div class="list-row"><span class="grow">@u.Email</span>@if (u.UserName == User.Identity?.Name) { <span class="tag tag-pink">you</span> }</div> }
+</div>
+<form method="post" asp-action="Create" class="card">
+    <h2 style="margin-top:0">Add an admin</h2>
+    <div asp-validation-summary="All" class="validation-summary-errors"></div>
+    <div class="field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="off" /></div>
+    <div class="field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" /><span class="small muted">At least 8 characters.</span></div>
+    <button class="btn btn-pink">Create account</button>
+</form>
+<a class="btn btn-ghost" asp-action="Password">Change my password</a>

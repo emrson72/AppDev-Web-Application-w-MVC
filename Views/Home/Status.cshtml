@@ -1,0 +1,4 @@
+@{ ViewData["Title"] = "Not found"; int code = ViewBag.Code ?? 404; }
+<h1>@(code == 404 ? "Page not found" : $"Error {code}")</h1>
+<p class="muted">@(code == 404 ? "That page does not exist." : "Service temporarily unavailable. Please try again later.")</p>
+<a class="btn btn-pink mt" asp-controller="Home" asp-action="Index">Go home</a>

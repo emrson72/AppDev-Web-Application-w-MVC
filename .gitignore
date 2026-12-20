@@ -1,0 +1,8 @@
+bin/
+obj/
+Tests/bin/
+Tests/obj/
+*.db
+*.db-shm
+*.db-wal
+.vs/

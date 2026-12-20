@@ -1,0 +1,46 @@
+@model JeepneyRoute
+@{
+    ViewData["Title"] = Model.Code;
+    var path = Model.RouteStops.OrderBy(x => x.SequenceNo).Select(x => x.Stop!).ToList();
+    string first = Model.StartOff ?? path.FirstOrDefault()?.Name ?? "—", last = Model.EndOff ?? path.LastOrDefault()?.Name ?? "—";
+}
+<p><a asp-action="Index">‹ Routes</a></p>
+<div class="route-head"><span class="route-code" style="background:@Model.Color">@Model.Code</span>
+    <span><span class="route-name">@Model.Name</span><br />
+        <span class="tag @(Model.IsActive ? "tag-on" : "tag-off")">@(Model.IsActive ? "active" : "inactive")</span>
+        @if (Model.LtfrbCode != null) { <span class="tag">LTFRB @Model.LtfrbCode</span> }
+        <span class="tag tag-yellow">₱@(Model.EstimatedFare?.ToString("0") ?? "—") whole route</span></span></div>
+@if (Model.Description != null) { <p class="small muted">@Model.Description</p> }
+<div class="row-actions mt-s">
+    <a class="btn btn-yellow btn-small" asp-action="Edit" asp-route-id="@Model.RouteId">Edit route &amp; stops</a>
+    <form method="post" asp-action="ToggleActive" asp-route-id="@Model.RouteId" class="inline"><button class="btn btn-ghost btn-small">@(Model.IsActive ? "Deactivate" : "Activate")</button></form>
+</div>
+
+<div class="card mt">
+    <h2 style="margin-top:0">Path</h2>
+    <p class="small muted">FWD = toward <b>@last</b> · BWD = toward <b>@first</b></p>
+    <ul class="ahead">
+        @if (Model.StartOff != null) { <li class="muted">@Model.StartOff (off the map)</li> }
+        @foreach (var s in path) { <li>@s.Name</li> }
+        @if (Model.EndOff != null) { <li class="muted">@Model.EndOff (off the map)</li> }
+    </ul>
+    <partial name="~/Views/Shared/_Map.cshtml" model="(SignSakay.Services.MapModel)ViewBag.Map" />
+</div>
+
+<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Signboard texts</h2>
+        <a class="btn btn-pink btn-small" asp-controller="Aliases" asp-action="Create" asp-route-routeId="@Model.RouteId">+ Add</a></div>
+    @foreach (var a in Model.Aliases.OrderBy(a => a.Direction).ThenBy(a => a.AliasText))
+    {
+        <div class="list-row">
+            <span class="grow"><b>@a.AliasText</b><br />
+                <span class="small muted">@a.Kind · @(a.Direction == "BOTH" ? "both ways" : a.Direction == "FWD" ? $"FWD, going to {last}" : $"BWD, going to {first}") · <code>@a.NormalizedText</code></span></span>
+            <span class="row-actions">
+                <a class="link-btn" asp-controller="Aliases" asp-action="Edit" asp-route-id="@a.AliasId">Edit</a>
+                <form method="post" asp-controller="Aliases" asp-action="Delete" asp-route-id="@a.AliasId" class="inline"
+                      onsubmit="return confirm('Delete “@a.AliasText”? This cannot be undone.');"><button class="link-btn danger">Delete</button></form>
+            </span>
+        </div>
+    }
+</div>

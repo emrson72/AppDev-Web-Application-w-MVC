@@ -1,0 +1,14 @@
+@model List<Stop>
+@{ ViewData["Title"] = "Stops"; }
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>Stops</h1>
+    <a class="btn btn-pink btn-small" asp-action="Create">+ Add</a></div>
+<div class="card">
+@foreach (var s in Model)
+{
+    <a class="list-row" asp-action="Edit" asp-route-id="@s.StopId">
+        <span class="grow"><b>@s.Name</b> <span class="tag @(s.IsActive ? "tag-on" : "tag-off")">@(s.IsActive ? "active" : "inactive")</span><br />
+            <span class="small muted">@s.GroupName · @string.Join(" · ", s.Landmarks.Take(2).Select(l => l.Name))</span></span>
+        <span class="muted">›</span>
+    </a>
+}
+</div>

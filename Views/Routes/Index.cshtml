@@ -1,0 +1,29 @@
+@model RoutesIndexViewModel
+@{ ViewData["Title"] = "Routes"; }
+<h1 class="section-title" style="margin-top:0">Jeepney routes</h1>
+<p class="muted">@Model.Routes.Count routes. Tap one to see its stops, signboards and map.</p>
+
+<div class="route-list" style="max-height:none">
+    @foreach (var r in Model.Routes)
+    {
+        <a class="route-chip" asp-action="Details" asp-route-id="@r.Code"><i style="background:@r.Color"></i>
+            <span>@r.Name<small>@r.FirstStop › @r.LastStop · @r.StopCount stops@(r.LtfrbCode != null ? $" · {r.LtfrbCode}" : "")</small></span></a>
+    }
+</div>
+
+<h2 class="section-title">Map of all routes</h2>
+<div class="corridor-map"><partial name="_Map" model="Model.Map" /></div>
+
+@if (Model.Changes.Count > 0)
+{
+    <h2 class="section-title">Routes we corrected</h2>
+    <div class="card"><ul style="margin:0;padding-left:20px">@foreach (var c in Model.Changes) { <li class="small">@c</li> }</ul></div>
+}
+
+<h2 class="section-title">Where the route data comes from</h2>
+<div class="card"><ul style="margin:0;padding-left:20px">
+    @foreach (var s in Model.Sources)
+    {
+        <li class="small">@if (s.Url != "") { <a href="@s.Url" rel="noopener" target="_blank">@s.Title</a> } else { @s.Title }</li>
+    }
+</ul></div>

@@ -1,0 +1,19 @@
+@{ ViewData["Title"] = "Admin"; }
+<h1>Route data</h1>
+<p class="small muted">Everything commuters see comes from these records. A change is used by the very next check.</p>
+<div class="stat-grid mt">
+    <a class="stat" asp-controller="Routes" asp-action="Index"><div class="n">@ViewBag.Routes</div><span class="small">active routes@(ViewBag.RoutesInactive > 0 ? $" (+{ViewBag.RoutesInactive} inactive)" : "")</span></a>
+    <a class="stat" asp-controller="Routes" asp-action="Index"><div class="n">@ViewBag.Aliases</div><span class="small">signboard texts</span></a>
+    <a class="stat" asp-controller="Stops" asp-action="Index"><div class="n">@ViewBag.Stops</div><span class="small">stops</span></a>
+    <a class="stat" asp-controller="Stops" asp-action="Index"><div class="n">@ViewBag.Landmarks</div><span class="small">landmarks</span></a>
+</div>
+<div class="card mt">
+    <h2>Route data in memory</h2>
+    <p class="small">The commuter pages read the route network from memory. It is reloaded from the database after every change.<br />
+        Last reloaded: <b>@(((DateTime)ViewBag.BuiltAt).ToLocalTime().ToString("MMM d, h:mm:ss tt"))</b></p>
+    <form method="post" asp-action="Refresh"><button class="btn btn-ghost">Reload now</button></form>
+</div>
+<div class="stack mt">
+    <a class="btn btn-pink" asp-controller="Routes" asp-action="Create">+ Add a route</a>
+    <a class="btn btn-ghost" asp-controller="Accounts" asp-action="Password">Change my password</a>
+</div>

@@ -1,0 +1,33 @@
+@model SignSakay.Services.MapModel
+@* Schematic network map: LRT bands, grey roads, coloured trips. Used by Home, Check and Routes. *@
+<svg viewBox="@Model.ViewBox" class="netmap" role="img" aria-label="Map of the jeepney places and routes">
+    <polyline points="@Model.LrtPoints" fill="none" stroke="#ffd23f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".55" />
+    @if (Model.Lrt2Points != "")
+    {
+        <polyline points="@Model.Lrt2Points" fill="none" stroke="#7b61ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".22" />
+    }
+    @foreach (var e in Model.Edges)
+    {
+        <line x1="@e.X1" y1="@e.Y1" x2="@e.X2" y2="@e.Y2" stroke="#8c96a3" stroke-width="@(e.OnRoad ? 3 : 2)" stroke-dasharray="@(e.OnRoad ? "0" : "6 5")" stroke-linecap="round" />
+    }
+    @foreach (var l in Model.Lines)
+    {
+        <polyline points="@l.Points" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="@(l.Faded ? "0" : ".9")" />
+        <polyline points="@l.Points" fill="none" stroke="@l.Color" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+                  opacity="@(l.Faded ? ".4" : "1")" stroke-dasharray="@(l.Dashed ? "12 9" : "0")" />
+    }
+    @foreach (var s in Model.Stops)
+    {
+        bool key = s.IsFrom || s.IsTo;
+        var fill = s.IsFrom ? "#1d2433" : s.IsTo ? "#0f8a4b" : "#fff";
+        <circle cx="@s.X" cy="@s.Y" r="@(key ? 9 : 6)" fill="@fill" stroke="#1d2433" stroke-width="2.5" />
+        var label = System.Net.WebUtility.HtmlEncode(s.Name);
+        var color = s.IsFrom ? "#1d2433" : s.IsTo ? "#0f8a4b" : "#4a5468";
+        @Html.Raw($"<text x=\"{s.X + s.Dx}\" y=\"{s.Y + s.Dy}\" text-anchor=\"{s.Anchor}\" font-size=\"{(key ? 17 : 14)}\" font-weight=\"{(key ? 800 : 600)}\" fill=\"{color}\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\">{label}</text>")
+    }
+</svg>
+@if (Model.Caption != null) { <p class="small muted map-caption">@Html.Raw(Model.Caption)</p> }
+<div class="map-legend">
+    <span><i class="lrt1"></i>LRT-1</span><span><i class="lrt2"></i>LRT-2</span>
+    <span><i class="road"></i>Jeepney road</span><span><i class="side"></i>Side road, no stop</span>
+</div>

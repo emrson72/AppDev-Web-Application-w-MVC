@@ -1,0 +1,24 @@
+@model SignboardAlias
+@{
+    var route = (JeepneyRoute)ViewBag.Route;
+    var path = route.RouteStops.OrderBy(x => x.SequenceNo).Select(x => x.Stop!.Name).ToList();
+    string first = route.StartOff ?? path.FirstOrDefault() ?? "first stop", last = route.EndOff ?? path.LastOrDefault() ?? "last stop";
+    ViewData["Title"] = Model.AliasId == 0 ? "New signboard text" : "Edit signboard text";
+}
+<p><a asp-controller="Routes" asp-action="Details" asp-route-id="@route.RouteId">‹ @route.Code</a></p>
+<h1>@(Model.AliasId == 0 ? "Add a signboard text" : "Edit signboard text")</h1>
+<p class="small muted">@route.Code · @route.Name</p>
+<form method="post" asp-action="Save" class="mt">
+    <div asp-validation-summary="All" class="validation-summary-errors"></div>
+    <input type="hidden" asp-for="AliasId" /><input type="hidden" asp-for="RouteId" />
+    <div class="field"><label asp-for="AliasText"></label><input asp-for="AliasText" class="board-input" autocapitalize="characters" placeholder="MCU" /></div>
+    <div class="field"><label asp-for="Direction"></label>
+        <select asp-for="Direction">
+            <option value="BOTH">Both ways (always on the signboard)</option>
+            <option value="FWD">FWD only: going to @last</option>
+            <option value="BWD">BWD only: going to @first</option>
+        </select></div>
+    <div class="field"><label asp-for="Kind"></label>
+        <select asp-for="Kind">@foreach (var k in Kinds.All) { <option>@k</option> }</select></div>
+    <button class="btn btn-pink">Save</button>
+</form>

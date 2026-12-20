@@ -1,0 +1,2881 @@
+{
+ "meta": {
+  "corridor_id": "manila-jeepney-2026",
+  "name": "Manila jeepney network: Rizal Avenue – Taft (LRT-1), Tondo, España and Sta. Mesa",
+  "subtitle": "Validated jeepney routes around LRT-1, Divisoria / Pritil, España and Sta. Mesa",
+  "directions": {
+   "NB": {
+    "label": "Northbound",
+    "toward": "Monumento"
+   },
+   "SB": {
+    "label": "Southbound",
+    "toward": "Baclaran"
+   }
+  },
+  "disclaimer": "Simplified jeepney routes checked against LTFRB route names (OpenStreetMap wiki, LTFRB memorandum circulars), Sakay.ph stop lists, Moovit and Rome2Rio, and commuter guides (Dec 2026). Stops are areas commuters name. Academic project: always confirm with the driver.",
+  "removed": [
+   [
+    "MCU – Libertad via Bonifacio / Dimasalang",
+    "Path not found; the LTFRB route T3220 Libertad – MCU runs via Taft, so R3 now follows Taft."
+   ],
+   [
+    "North Harbor – Sta. Mesa via Magsaysay",
+    "No LTFRB route by that name; replaced by T3229 Divisoria – Sta. Mesa via R. Magsaysay."
+   ],
+   [
+    "Quiapo – Stop n Shop",
+    "No LTFRB code; the real short route is T3175 Bacood – Quiapo (Barbosa) via R. Magsaysay, which passes Stop n Shop."
+   ],
+   [
+    "Recto – Stop n Shop",
+    "No LTFRB code; covered by T3229 and T3118 from Divisoria."
+   ],
+   [
+    "Divisoria – Recto",
+    "No LTFRB code found; jeepneys only pass Recto on the way to Sta. Mesa, Cubao or San Juan."
+   ]
+  ],
+  "sources": [
+   {
+    "title": "OpenStreetMap Wiki: Metro Manila/Jeepney and UV Express routes (LTFRB codes)",
+    "url": "https://wiki.openstreetmap.org/wiki/Metro_Manila/Jeepney_and_UV_Express_routes"
+   },
+   {
+    "title": "Sakay.ph Route Explorer (stop lists per LTFRB route)",
+    "url": "https://explore.sakay.ph/jeeps"
+   },
+   {
+    "title": "Rappler: LTFRB allows 49 traditional jeepney routes (MC 2020-026)",
+    "url": "https://www.rappler.com/philippines/265438-ltfrb-allow-routes-jeepney-july-3-2020/"
+   },
+   {
+    "title": "Manila Bulletin: routes for Manila's Libreng Sakay (Mar 2026)",
+    "url": "https://mb.com.ph/2026/03/30/routes-for-manilas-libreng-sakay-released-1442-jeepneys-deployed-citywide"
+   },
+   {
+    "title": "Backpacking Philippines: How to get to Quiapo — jeepney routes",
+    "url": "https://www.backpackingphilippines.com/2013/04/how-to-get-to-quiapo-manila-jeepney.html"
+   },
+   {
+    "title": "Lamudi: LTFRB list of Metro Manila jeepney routes",
+    "url": "https://www.lamudi.com.ph/journal/route-ltfrb-metro-manila-unconsolidated/"
+   },
+   {
+    "title": "commutetour.ph: Taft Avenue jeepney signboards (Lawton, City Hall, Divisoria, Monumento)",
+    "url": "https://ph.commutetour.com/ph/routes/buendia-routes/buendia-to-lawton/"
+   },
+   {
+    "title": "Moovit: Sta. Mesa jeepney lines (Bacood, Stop n Shop, Divisoria – Sta. Mesa)",
+    "url": "https://moovitapp.com/index/en/public_transit-Santa_Mesa_Pnr-Manila-stop_35680068-1022"
+   },
+   {
+    "title": "Group field notes (BSCS 3-1N, Dec 2026): where each jeepney loads in Divisoria, Stop n Shop, Pritil, SM City Hall, Tayuman, Recto, MCU, MOA and EDSA Shaw",
+    "url": ""
+   },
+   {
+    "title": "LRT-1 stations, landmarks and jeepney routes guide (group PDF)",
+    "url": ""
+   },
+   {
+    "title": "Sakay.ph Route Explorer: T359 Bangkusay-Divisoria",
+    "url": "https://explore.sakay.ph/routes/DOTR:R_SAKAY_2018_PUJ_224"
+   },
+   {
+    "title": "Sakay.ph Route Explorer: T323 Divisoria-Velasquez",
+    "url": "https://explore.sakay.ph/routes/DOTR:R_SAKAY_2018_PUJ_394"
+   },
+   {
+    "title": "Moovit: jeepney lines at Puregold Pritil (Divisoria – Sangandaan, Navotas, Velasquez)",
+    "url": "https://moovitapp.com/index/en/public_transit-LBC_Puregold_Pritil-Manila-site_29479093-1022"
+   },
+   {
+    "title": "DZRH: Manila LGU list of PUJ routes for free rides (Bangkusay – Divisoria, P. Guevarra – Tayuman – Pritil)",
+    "url": "https://www.dzrh.com.ph/post/manila-lgu-releases-list-of-puj-routes-for-free-rides"
+   }
+  ]
+ },
+ "stops": [
+  {
+   "id": "malanday",
+   "name": "Malanday",
+   "group": "Ends of the routes",
+   "x": 175,
+   "y": 20,
+   "lat": 14.7176,
+   "lng": 120.958,
+   "ord": 0,
+   "is_corridor": 1,
+   "area": "Valenzuela",
+   "landmarks": [
+    [
+     "Malanday terminal, MacArthur Highway",
+     "transit",
+     1
+    ],
+    [
+     "Malanday Market",
+     "market",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "navotas",
+   "name": "Navotas",
+   "group": "Ends of the routes",
+   "x": 70,
+   "y": 45,
+   "lat": 14.657,
+   "lng": 120.945,
+   "ord": 10,
+   "is_corridor": 1,
+   "area": "Navotas",
+   "landmarks": [
+    [
+     "H. Lopez Blvd. (end of route)",
+     "road",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "monumento",
+   "name": "Monumento",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 250,
+   "y": 75,
+   "lat": 14.6543,
+   "lng": 120.9838,
+   "ord": 20,
+   "is_corridor": 1,
+   "area": "Caloocan",
+   "landmarks": [
+    [
+     "Monumento Circle",
+     "landmark",
+     1
+    ],
+    [
+     "Manila Central University (MCU)",
+     "school",
+     3
+    ],
+    [
+     "Monumento LRT-1 Station",
+     "transit",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "fifth-avenue",
+   "name": "5th Avenue",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 250,
+   "y": 112,
+   "lat": 14.6444,
+   "lng": 120.9835,
+   "ord": 30,
+   "is_corridor": 1,
+   "area": "Caloocan",
+   "landmarks": [
+    [
+     "5th Avenue LRT-1 Station",
+     "transit",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "velasquez",
+   "name": "Velasquez",
+   "group": "Tondo / Divisoria",
+   "x": 55,
+   "y": 118,
+   "lat": 14.6185,
+   "lng": 120.959,
+   "ord": 40,
+   "is_corridor": 1,
+   "area": "Tondo, Manila",
+   "landmarks": [
+    [
+     "Velasquez / Navarro (end of route)",
+     "road",
+     1
+    ],
+    [
+     "Tondo Medical Center",
+     "hospital",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "blumentritt",
+   "name": "Blumentritt",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 250,
+   "y": 150,
+   "lat": 14.6227,
+   "lng": 120.9829,
+   "ord": 50,
+   "is_corridor": 1,
+   "area": "Santa Cruz, Manila",
+   "landmarks": [
+    [
+     "Blumentritt Market",
+     "market",
+     2
+    ],
+    [
+     "Chinese General Hospital",
+     "hospital",
+     7
+    ],
+    [
+     "Blumentritt LRT-1 Station",
+     "transit",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "pritil",
+   "name": "Pritil",
+   "group": "Tondo / Divisoria",
+   "x": 120,
+   "y": 162,
+   "lat": 14.614,
+   "lng": 120.9665,
+   "ord": 60,
+   "is_corridor": 1,
+   "area": "Tondo, Manila",
+   "landmarks": [
+    [
+     "Pritil Public Market (Juan Luna / Tayuman)",
+     "market",
+     1
+    ],
+    [
+     "Puregold Tayuman",
+     "mall",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "p-guevarra",
+   "name": "P. Guevarra",
+   "group": "Sampaloc / España",
+   "x": 335,
+   "y": 165,
+   "lat": 14.6165,
+   "lng": 120.988,
+   "ord": 70,
+   "is_corridor": 1,
+   "area": "Santa Cruz / Sampaloc, Manila",
+   "landmarks": [
+    [
+     "P. Guevarra St. / Lacson Ave.",
+     "road",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "welcome-rotonda",
+   "name": "Welcome Rotonda",
+   "group": "Sampaloc / España",
+   "x": 450,
+   "y": 150,
+   "lat": 14.6215,
+   "lng": 121.0036,
+   "ord": 80,
+   "is_corridor": 1,
+   "area": "Quezon City / Sampaloc",
+   "landmarks": [
+    [
+     "Mabuhay Rotonda (Welcome Rotonda)",
+     "landmark",
+     1
+    ],
+    [
+     "Quezon Avenue",
+     "road",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "cubao",
+   "name": "Cubao",
+   "group": "Ends of the routes",
+   "x": 620,
+   "y": 120,
+   "lat": 14.6197,
+   "lng": 121.053,
+   "ord": 90,
+   "is_corridor": 1,
+   "area": "Quezon City",
+   "landmarks": [
+    [
+     "Araneta City",
+     "mall",
+     5
+    ],
+    [
+     "Cubao MRT-3 / LRT-2",
+     "transit",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "tayuman",
+   "name": "Tayuman",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 250,
+   "y": 185,
+   "lat": 14.6168,
+   "lng": 120.9826,
+   "ord": 100,
+   "is_corridor": 1,
+   "area": "Santa Cruz, Manila",
+   "landmarks": [
+    [
+     "Tayuman LRT-1 Station",
+     "transit",
+     1
+    ],
+    [
+     "SM City San Lazaro",
+     "mall",
+     8
+    ],
+    [
+     "Department of Health",
+     "government",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "ust-espana",
+   "name": "UST / España",
+   "group": "Sampaloc / España",
+   "x": 348,
+   "y": 205,
+   "lat": 14.6097,
+   "lng": 120.9907,
+   "ord": 110,
+   "is_corridor": 1,
+   "area": "Sampaloc, Manila",
+   "landmarks": [
+    [
+     "University of Santo Tomas",
+     "school",
+     3
+    ],
+    [
+     "España Blvd. / Lacson Ave.",
+     "road",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "divisoria",
+   "name": "Divisoria",
+   "group": "Tondo / Divisoria",
+   "x": 100,
+   "y": 228,
+   "lat": 14.6037,
+   "lng": 120.9709,
+   "ord": 120,
+   "is_corridor": 1,
+   "area": "Tondo / Binondo, Manila",
+   "landmarks": [
+    [
+     "Divisoria Market",
+     "market",
+     2
+    ],
+    [
+     "Tutuban Center",
+     "mall",
+     3
+    ],
+    [
+     "168 Mall",
+     "mall",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "recto",
+   "name": "Recto",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 250,
+   "y": 230,
+   "lat": 14.6035,
+   "lng": 120.9821,
+   "ord": 130,
+   "is_corridor": 1,
+   "area": "Santa Cruz, Manila",
+   "landmarks": [
+    [
+     "Isetann Recto",
+     "mall",
+     1
+    ],
+    [
+     "Recto LRT-2 / Doroteo Jose LRT-1",
+     "transit",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "morayta",
+   "name": "Morayta",
+   "group": "Sampaloc / España",
+   "x": 305,
+   "y": 238,
+   "lat": 14.604,
+   "lng": 120.988,
+   "ord": 140,
+   "is_corridor": 1,
+   "area": "Sampaloc, Manila",
+   "landmarks": [
+    [
+     "Far Eastern University (FEU)",
+     "school",
+     2
+    ],
+    [
+     "Recto Ave. / Nicanor Reyes (Morayta)",
+     "road",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "legarda",
+   "name": "Legarda",
+   "group": "Sta. Mesa",
+   "x": 362,
+   "y": 252,
+   "lat": 14.6009,
+   "lng": 120.9926,
+   "ord": 150,
+   "is_corridor": 1,
+   "area": "Sampaloc, Manila",
+   "landmarks": [
+    [
+     "Jollibee Figueras, Legarda",
+     "food",
+     1
+    ],
+    [
+     "Legarda LRT-2 Station",
+     "transit",
+     2
+    ],
+    [
+     "San Beda University (Mendiola)",
+     "school",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "stop-shop",
+   "name": "Stop n Shop",
+   "group": "Sta. Mesa",
+   "x": 430,
+   "y": 262,
+   "lat": 14.603,
+   "lng": 121.011,
+   "ord": 160,
+   "is_corridor": 1,
+   "area": "Sta. Mesa, Manila",
+   "landmarks": [
+    [
+     "Stop n Shop (Magsaysay / Altura)",
+     "landmark",
+     1
+    ],
+    [
+     "Mang Inasal, Old Sta. Mesa",
+     "food",
+     2
+    ],
+    [
+     "Jollibee, Old Sta. Mesa",
+     "food",
+     2
+    ],
+    [
+     "PUP (walk along Teresa St.)",
+     "school",
+     8
+    ],
+    [
+     "Pureza LRT-2",
+     "transit",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "v-mapa",
+   "name": "V. Mapa",
+   "group": "Sta. Mesa",
+   "x": 505,
+   "y": 222,
+   "lat": 14.604,
+   "lng": 121.017,
+   "ord": 170,
+   "is_corridor": 1,
+   "area": "Sta. Mesa, Manila",
+   "landmarks": [
+    [
+     "SM City Sta. Mesa",
+     "mall",
+     3
+    ],
+    [
+     "V. Mapa LRT-2 Station",
+     "transit",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "san-juan",
+   "name": "San Juan",
+   "group": "Ends of the routes",
+   "x": 590,
+   "y": 262,
+   "lat": 14.604,
+   "lng": 121.03,
+   "ord": 180,
+   "is_corridor": 1,
+   "area": "San Juan",
+   "landmarks": [
+    [
+     "Pinaglabanan Shrine",
+     "landmark",
+     4
+    ],
+    [
+     "N. Domingo St.",
+     "road",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "quiapo",
+   "name": "Quiapo",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 272,
+   "y": 265,
+   "lat": 14.5986,
+   "lng": 120.9836,
+   "ord": 190,
+   "is_corridor": 1,
+   "area": "Quiapo / Santa Cruz, Manila",
+   "landmarks": [
+    [
+     "Quiapo Church",
+     "landmark",
+     3
+    ],
+    [
+     "Plaza Miranda",
+     "landmark",
+     3
+    ],
+    [
+     "Carriedo LRT-1 Station",
+     "transit",
+     3
+    ],
+    [
+     "Barbosa St. terminal",
+     "transit",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "bacood",
+   "name": "Bacood",
+   "group": "Sta. Mesa",
+   "x": 478,
+   "y": 300,
+   "lat": 14.599,
+   "lng": 121.016,
+   "ord": 200,
+   "is_corridor": 1,
+   "area": "Sta. Mesa, Manila",
+   "landmarks": [
+    [
+     "Bacood St. (end of route)",
+     "road",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "lawton",
+   "name": "Lawton",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 252,
+   "y": 305,
+   "lat": 14.593,
+   "lng": 120.981,
+   "ord": 210,
+   "is_corridor": 1,
+   "area": "Ermita, Manila",
+   "landmarks": [
+    [
+     "Lawton Park 'n Ride",
+     "transit",
+     2
+    ],
+    [
+     "Liwasang Bonifacio",
+     "landmark",
+     2
+    ],
+    [
+     "Manila Central Post Office",
+     "government",
+     3
+    ],
+    [
+     "Central Terminal LRT-1",
+     "transit",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "pier-south",
+   "name": "Pier (South Harbor)",
+   "group": "Ends of the routes",
+   "x": 160,
+   "y": 296,
+   "lat": 14.588,
+   "lng": 120.969,
+   "ord": 220,
+   "is_corridor": 1,
+   "area": "Port Area, Manila",
+   "landmarks": [
+    [
+     "Manila South Harbor",
+     "transit",
+     3
+    ],
+    [
+     "Intramuros",
+     "landmark",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "sm-manila",
+   "name": "City Hall / SM Manila",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 258,
+   "y": 335,
+   "lat": 14.5896,
+   "lng": 120.9831,
+   "ord": 230,
+   "is_corridor": 1,
+   "area": "Ermita, Manila",
+   "landmarks": [
+    [
+     "Manila City Hall",
+     "government",
+     2
+    ],
+    [
+     "SM City Manila",
+     "mall",
+     2
+    ],
+    [
+     "Mehan Garden",
+     "landmark",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "punta",
+   "name": "Punta",
+   "group": "Sta. Mesa",
+   "x": 515,
+   "y": 365,
+   "lat": 14.59,
+   "lng": 121.019,
+   "ord": 240,
+   "is_corridor": 1,
+   "area": "Santa Ana, Manila",
+   "landmarks": [
+    [
+     "Punta, Santa Ana",
+     "district",
+     1
+    ],
+    [
+     "New Panaderos St.",
+     "road",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "pasig",
+   "name": "Pasig",
+   "group": "Ends of the routes",
+   "x": 645,
+   "y": 345,
+   "lat": 14.56,
+   "lng": 121.08,
+   "ord": 250,
+   "is_corridor": 1,
+   "area": "Pasig",
+   "landmarks": [
+    [
+     "Pasig Church (end of route)",
+     "landmark",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "kalaw",
+   "name": "T.M. Kalaw",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 262,
+   "y": 362,
+   "lat": 14.5852,
+   "lng": 120.9836,
+   "ord": 260,
+   "is_corridor": 1,
+   "area": "Ermita, Manila",
+   "landmarks": [
+    [
+     "Rizal Park (Luneta)",
+     "landmark",
+     4
+    ],
+    [
+     "National Museum",
+     "landmark",
+     5
+    ],
+    [
+     "Taft Ave. / T.M. Kalaw",
+     "road",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "un-avenue",
+   "name": "UN Avenue",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 266,
+   "y": 390,
+   "lat": 14.5826,
+   "lng": 120.9847,
+   "ord": 270,
+   "is_corridor": 1,
+   "area": "Ermita, Manila",
+   "landmarks": [
+    [
+     "Manila Doctors Hospital",
+     "hospital",
+     4
+    ],
+    [
+     "Philippine Normal University",
+     "school",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "pedro-gil",
+   "name": "Pedro Gil",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 272,
+   "y": 425,
+   "lat": 14.5765,
+   "lng": 120.988,
+   "ord": 280,
+   "is_corridor": 1,
+   "area": "Ermita / Malate, Manila",
+   "landmarks": [
+    [
+     "Philippine General Hospital",
+     "hospital",
+     3
+    ],
+    [
+     "Robinsons Place Manila",
+     "mall",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "vito-cruz",
+   "name": "Vito Cruz",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 278,
+   "y": 462,
+   "lat": 14.5635,
+   "lng": 120.9947,
+   "ord": 290,
+   "is_corridor": 1,
+   "area": "Malate, Manila",
+   "landmarks": [
+    [
+     "De La Salle University",
+     "school",
+     3
+    ],
+    [
+     "Rizal Memorial Sports Complex",
+     "landmark",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "buendia",
+   "name": "Buendia",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 285,
+   "y": 498,
+   "lat": 14.5541,
+   "lng": 120.9971,
+   "ord": 300,
+   "is_corridor": 1,
+   "area": "Pasay",
+   "landmarks": [
+    [
+     "Gil Puyat LRT-1 Station",
+     "transit",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "libertad",
+   "name": "Libertad",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 290,
+   "y": 535,
+   "lat": 14.5477,
+   "lng": 120.9985,
+   "ord": 310,
+   "is_corridor": 1,
+   "area": "Pasay",
+   "landmarks": [
+    [
+     "Libertad Market",
+     "market",
+     3
+    ],
+    [
+     "Cartimar Shopping Center",
+     "market",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "pasay-rotonda",
+   "name": "Pasay Rotonda",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 295,
+   "y": 572,
+   "lat": 14.5377,
+   "lng": 121.0014,
+   "ord": 320,
+   "is_corridor": 1,
+   "area": "Pasay",
+   "landmarks": [
+    [
+     "Pasay Rotonda",
+     "landmark",
+     1
+    ],
+    [
+     "Metro Point Mall",
+     "mall",
+     2
+    ],
+    [
+     "EDSA LRT-1 / Taft MRT-3",
+     "transit",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "baclaran",
+   "name": "Baclaran",
+   "group": "Rizal Avenue – Taft (LRT-1)",
+   "x": 282,
+   "y": 615,
+   "lat": 14.534,
+   "lng": 120.9983,
+   "ord": 330,
+   "is_corridor": 1,
+   "area": "Pasay / Parañaque",
+   "landmarks": [
+    [
+     "Baclaran Church (Redemptorist)",
+     "landmark",
+     3
+    ],
+    [
+     "Baclaran Market",
+     "market",
+     2
+    ]
+   ]
+  }
+ ],
+ "walks": [],
+ "routes": [
+  {
+   "id": "R1",
+   "code": "T3233 / T3234",
+   "name": "MCU – Pasay Rotonda via Taft",
+   "color": "#d7263d",
+   "path": [
+    "monumento",
+    "fifth-avenue",
+    "blumentritt",
+    "tayuman",
+    "recto",
+    "quiapo",
+    "lawton",
+    "sm-manila",
+    "kalaw",
+    "un-avenue",
+    "pedro-gil",
+    "vito-cruz",
+    "buendia",
+    "libertad",
+    "pasay-rotonda"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3233 MCU – Pasay Rotonda via Taft Avenue; T3234 Monumento – Pasay Rotonda via Taft Avenue; Sakay.ph Route Explorer (stops): MCU-Pasay Rotonda (via Taft Ave) — Rizal Avenue stops from Caloocan to Manila; Rome2Rio jeepney results: MCU – Pasay Rotonda via Rizal Ave., Taft Ave.; commutetour.ph: jeeps on Taft Ave. signed Manila City Hall, Lawton, Divisoria, Monumento",
+   "description": "Rizal Avenue (Avenida) through Santa Cruz and Quiapo, then Taft Avenue past Lawton, City Hall and T.M. Kalaw. Ends at Pasay Rotonda (EDSA), not Baclaran.",
+   "aliases": [
+    [
+     "PASAY ROTONDA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "P. ROTONDA",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "ROTONDA",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "MCU",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "MONUMENTO",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "MCU - PASAY ROTONDA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "MONUMENTO - PASAY ROTONDA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "TAFT",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "AVENIDA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "LAWTON",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "CITY HALL",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "SM CITY MANILA",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R2",
+   "code": "T3232",
+   "name": "MCU – Pasay Rotonda via Mabini",
+   "color": "#f46036",
+   "path": [
+    "monumento",
+    "fifth-avenue",
+    "blumentritt",
+    "tayuman",
+    "recto",
+    "quiapo",
+    "lawton",
+    "pasay-rotonda"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3232 MCU – Pasay Rotonda via Mabini; Rome2Rio jeepney results: MCU – Pasay Rotonda via Rizal Ave., Mabini; backpackingphilippines.com: Mabini jeeps cross Quezon Bridge, Burgos St, T.M. Kalaw, then one-way Mabini St",
+   "description": "Same as the Taft jeepney up to Lawton, then Mabini and Harrison instead of Taft Avenue.",
+   "aliases": [
+    [
+     "PASAY ROTONDA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "ROTONDA",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "MCU",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "MONUMENTO",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "MCU - PASAY ROTONDA VIA MABINI",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "MABINI",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "AVENIDA",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [
+    [
+     "lawton",
+     "pasay-rotonda",
+     "A. Mabini St. southbound / M.H. del Pilar northbound (parallel to Taft, skips the Taft stops)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R3",
+   "code": "T3220",
+   "name": "Libertad – MCU via Taft",
+   "color": "#2e86ab",
+   "path": [
+    "monumento",
+    "fifth-avenue",
+    "blumentritt",
+    "tayuman",
+    "recto",
+    "quiapo",
+    "lawton",
+    "sm-manila",
+    "kalaw",
+    "un-avenue",
+    "pedro-gil",
+    "vito-cruz",
+    "buendia",
+    "libertad"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3220 Libertad – MCU via Taft (also T3219 Libertad – Monumento via Taft)",
+   "description": "Rizal Avenue and Taft Avenue, ending at Libertad (Pasay) before EDSA.",
+   "aliases": [
+    [
+     "LIBERTAD",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "MCU",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "MONUMENTO",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "MCU - LIBERTAD",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "LIBERTAD - MCU",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "TAFT",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "PASAY",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R4",
+   "code": "T3189",
+   "name": "MCU – Recto via F. Huertas, Oroquieta",
+   "color": "#7b2cbf",
+   "path": [
+    "monumento",
+    "blumentritt",
+    "recto"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3189 MCU – Recto via F. Huertas, Oroquieta; Sakay.ph Route Explorer (stops): T3189 stops on Oroquieta, Camarines, T. Mapua, Jose Abad Santos Ave.",
+   "description": "Leaves Rizal Avenue: Abad Santos, Camarines, then Oroquieta / F. Huertas down to Recto LRT.",
+   "aliases": [
+    [
+     "RECTO",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "MCU",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "MCU - RECTO",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "OROQUIETA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "F. HUERTAS",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "HUERTAS",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [
+    [
+     "monumento",
+     "blumentritt",
+     "Abad Santos Ave. / T. Bugallon / T. Mapua (not Rizal Avenue)"
+    ],
+    [
+     "blumentritt",
+     "recto",
+     "Oroquieta St. / F. Huertas St. (beside Rizal Avenue)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R5",
+   "code": "T3150",
+   "name": "Malanday – Recto via F. Huertas, Oroquieta",
+   "color": "#5f0f40",
+   "path": [
+    "malanday",
+    "monumento",
+    "fifth-avenue",
+    "blumentritt",
+    "recto"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3150 Malanday – Recto via F. Huertas, Oroquieta (Metro Valenzuela Transport Service Cooperative, 15.2 km); Sakay.ph Route Explorer (stops): T3150 stops on MacArthur Highway (Malanday, Dalandanan), F. Huertas, Oroquieta, Recto LRT",
+   "description": "MacArthur Highway from Valenzuela to Monumento, Rizal Avenue, then Oroquieta / F. Huertas to Recto.",
+   "aliases": [
+    [
+     "RECTO",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "MALANDAY",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "MALANDAY - RECTO",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "VALENZUELA",
+     "BWD",
+     "LANDMARK"
+    ],
+    [
+     "MC ARTHUR",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "MACARTHUR",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "OROQUIETA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "F. HUERTAS",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "HUERTAS",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [
+    [
+     "blumentritt",
+     "recto",
+     "Oroquieta St. / F. Huertas St. (beside Rizal Avenue)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R6",
+   "code": "T3149",
+   "name": "Malanday – Pier South via MacArthur Highway",
+   "color": "#9a031e",
+   "path": [
+    "malanday",
+    "monumento",
+    "fifth-avenue",
+    "blumentritt",
+    "tayuman",
+    "recto",
+    "quiapo",
+    "lawton",
+    "pier-south"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3149 Malanday – Pier South via MacArthur Highway (17.9 km); T3186 Malanday – Pier South; Sakay.ph trip results: T3149 runs on Rizal Ave. and Padre Burgos",
+   "description": "MacArthur Highway and Rizal Avenue into Manila, across MacArthur Bridge to Lawton, then the South Harbor.",
+   "aliases": [
+    [
+     "PIER",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "PIER SOUTH",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "SOUTH HARBOR",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "MALANDAY",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "MALANDAY - PIER",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "VALENZUELA",
+     "BWD",
+     "LANDMARK"
+    ],
+    [
+     "MC ARTHUR",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "MACARTHUR",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "LAWTON",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [
+    [
+     "lawton",
+     "pier-south",
+     "Padre Burgos – Bonifacio Drive (Intramuros side)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R7",
+   "code": "T3227",
+   "name": "Blumentritt – Pasay Rotonda via Sta. Cruz",
+   "color": "#e09f3e",
+   "path": [
+    "blumentritt",
+    "tayuman",
+    "recto",
+    "quiapo",
+    "lawton",
+    "sm-manila",
+    "kalaw",
+    "un-avenue",
+    "pedro-gil",
+    "vito-cruz",
+    "buendia",
+    "libertad",
+    "pasay-rotonda"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3227 Blumentritt – Pasay Rotonda via Santa Cruz; T3122 via L. Guinto, Sta. Cruz; Sakay.ph Route Explorer (stops): T3122 stops on Rizal Ave., Valeriano Fugoso, Plaza Santa Cruz, Padre Burgos / Taft",
+   "description": "Rizal Avenue through Santa Cruz, then Taft Avenue to Pasay Rotonda.",
+   "aliases": [
+    [
+     "PASAY ROTONDA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "ROTONDA",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "BLUMENTRITT",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "BLUMENTRITT - PASAY ROTONDA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "STA. CRUZ",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "TAFT",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "SM CITY MANILA",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "CITY HALL",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R8",
+   "code": "T3174",
+   "name": "Baclaran – Divisoria via Taft",
+   "color": "#0f8b8d",
+   "path": [
+    "baclaran",
+    "pasay-rotonda",
+    "libertad",
+    "buendia",
+    "vito-cruz",
+    "pedro-gil",
+    "un-avenue",
+    "kalaw",
+    "sm-manila",
+    "lawton",
+    "divisoria"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3174 Baclaran – Divisoria via Taft (13.6 km); commutetour.ph: from Pasay Rotonda / Buendia ride jeeps signed Lawton, Divisoria or Monumento",
+   "description": "Taft Avenue the whole way north to Lawton, then Jones Bridge and Binondo to Divisoria.",
+   "aliases": [
+    [
+     "DIVISORIA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "BACLARAN",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "BACLARAN - DIVISORIA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "BACLARAN - DIVISORIA VIA TAFT",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "TAFT",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "LAWTON",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "CITY HALL",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [
+    [
+     "lawton",
+     "divisoria",
+     "Jones Bridge – Juan Luna / Sto. Cristo (Binondo)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R9",
+   "code": "T3126",
+   "name": "Baclaran – Divisoria via Mabini",
+   "color": "#3a86ff",
+   "path": [
+    "baclaran",
+    "lawton",
+    "divisoria"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3126 Baclaran – Divisoria via Mabini (9.3 km, reopened 2020); commutetour.ph: Divisoria jeep via Mabini from Heritage Hotel / Baclaran",
+   "description": "Harrison and Mabini (not Taft), Lawton, then Binondo to Divisoria.",
+   "aliases": [
+    [
+     "DIVISORIA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "BACLARAN",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "BACLARAN - DIVISORIA VIA MABINI",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "MABINI",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "HARRISON",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [
+    [
+     "baclaran",
+     "lawton",
+     "Harrison – A. Mabini / M.H. del Pilar (parallel to Taft, skips the Taft stops)"
+    ],
+    [
+     "lawton",
+     "divisoria",
+     "Jones Bridge – Juan Luna / Sto. Cristo (Binondo)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R10",
+   "code": "T3188 / T3171",
+   "name": "Baclaran – Blumentritt via Taft, Quiapo",
+   "color": "#8338ec",
+   "path": [
+    "baclaran",
+    "pasay-rotonda",
+    "libertad",
+    "buendia",
+    "vito-cruz",
+    "pedro-gil",
+    "un-avenue",
+    "kalaw",
+    "sm-manila",
+    "lawton",
+    "quiapo",
+    "blumentritt"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3171 / T3188 Baclaran – Blumentritt via (SM) MOA, Taft, Quiapo; backpackingphilippines.com: Quiapo – Blumentritt (Dimasalang) jeeps via Quezon Blvd, UST, Dimasalang",
+   "description": "Taft Avenue north, Quezon Bridge into Quiapo, then Quezon Blvd. and Dimasalang to Blumentritt.",
+   "aliases": [
+    [
+     "BLUMENTRITT",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "BLUMENTRIT",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "BACLARAN",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "BACLARAN - BLUMENTRITT",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "TAFT",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "QUIAPO",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "DIMASALANG",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [
+    [
+     "quiapo",
+     "blumentritt",
+     "Quezon Blvd. – Dimasalang (not Rizal Avenue)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R11",
+   "code": "T3214 (modern 315)",
+   "name": "Cubao – Divisoria via Sta. Mesa, Aurora",
+   "color": "#06a77d",
+   "path": [
+    "cubao",
+    "v-mapa",
+    "stop-shop",
+    "legarda",
+    "morayta",
+    "recto",
+    "divisoria"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3214 Cubao – Divisoria via Santa Mesa, Aurora Blvd. (also modern route 315); Rome2Rio jeepney results: Cubao-Divisoria via Sta. Mesa, Aurora Blvd. boards at Magsaysay / Altura and Recto / Rizal Ave.",
+   "description": "Aurora Blvd. from Cubao, V. Mapa, Magsaysay Blvd. (Stop n Shop), Legarda, then all of Recto Avenue to Divisoria.",
+   "aliases": [
+    [
+     "AVENIDA",
+     "FWD",
+     "ROAD"
+    ],
+    [
+     "DIVISORIA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "CUBAO",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "CUBAO - DIVISORIA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "AURORA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "STA. MESA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "RECTO",
+     "FWD",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R12",
+   "code": "T3184",
+   "name": "Divisoria – Punta via Sta. Mesa",
+   "color": "#f15bb5",
+   "path": [
+    "divisoria",
+    "recto",
+    "morayta",
+    "legarda",
+    "stop-shop",
+    "punta"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3184 Divisoria – Punta via Sta. Mesa (8.1 km); Rome2Rio jeepney results: Divisoria – Punta via Sta. Mesa from Old Sta. Mesa to New Panaderos / Castañeda",
+   "description": "Recto Avenue, Legarda, Magsaysay Blvd. (Stop n Shop / PUP), V. Mapa and New Panaderos to Punta, Santa Ana.",
+   "aliases": [
+    [
+     "AVENIDA",
+     "BWD",
+     "ROAD"
+    ],
+    [
+     "PUNTA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - PUNTA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "STA. MESA",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R13",
+   "code": "T3166 (modern 306)",
+   "name": "Punta – Quiapo (Barbosa) via Sta. Mesa",
+   "color": "#ff006e",
+   "path": [
+    "punta",
+    "stop-shop",
+    "legarda",
+    "morayta",
+    "quiapo"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3166 Punta – Quiapo (Barbosa) via Santa Mesa (Communal Conveyance Cooperative, 7.5 km; also modern 306); Sakay.ph trip results: T3166 boards on Magsaysay Blvd.; backpackingphilippines.com: Punta Sta. Ana jeeps via Recto, Legarda, Magsaysay (Stop and Shop, PUP), V. Mapa",
+   "description": "New Panaderos and V. Mapa, Magsaysay Blvd. past Stop n Shop, Legarda and Recto, ending at Barbosa St., Quiapo.",
+   "aliases": [
+    [
+     "QUIAPO",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "BARBOSA",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "PUNTA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "PUNTA - QUIAPO",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "STA. MESA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "STA. ANA",
+     "BWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R14",
+   "code": "modern 217",
+   "name": "Pasig – Quiapo via Sta. Mesa",
+   "color": "#ffbe0b",
+   "path": [
+    "pasig",
+    "v-mapa",
+    "stop-shop",
+    "legarda",
+    "morayta",
+    "quiapo"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): modern route 217 Pasig – Quiapo; Moovit line list: Pasig-Quiapo via Sta Mesa; EDSA Shaw Quiapo via Sta Mesa; backpackingphilippines.com: Pasig jeeps via Recto, Legarda, Magsaysay, V. Mapa, Shaw Blvd.; Group field notes (Dec 2026): Pasig Palengke jeep at EDSA Shaw",
+   "description": "Shaw Blvd. from Pasig, V. Mapa, Magsaysay Blvd., Legarda and Recto to Quiapo.",
+   "aliases": [
+    [
+     "QUIAPO",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "PASIG",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "PASIG PALENGKE",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "PALENGKE",
+     "BWD",
+     "LANDMARK"
+    ],
+    [
+     "PASIG - QUIAPO",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "STA. MESA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "SHAW",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R15",
+   "code": "T3175",
+   "name": "Bacood – Quiapo (Barbosa) via R. Magsaysay",
+   "color": "#fb5607",
+   "path": [
+    "bacood",
+    "stop-shop",
+    "legarda",
+    "morayta",
+    "quiapo"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3175 Bacood – Quiapo (Barbosa) via (R.) Magsaysay; Moovit line list: 'QUIAPO - BACOOD', 'STOP N SHOP - BACOOD', Bacood Quiapo (Barbosa) via R Magsaysay; Moovit: Bacood Sta. Mesa Stop & Shop Quiapo Operators & Drivers Association (BASSQUIODA)",
+   "description": "The short Sta. Mesa jeepney: Bacood, past Stop n Shop on Magsaysay Blvd., Legarda and Recto to Quiapo. Replaces the unofficial 'Quiapo – Stop n Shop' route.",
+   "aliases": [
+    [
+     "QUIAPO",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "BACOOD",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "QUIAPO - BACOOD",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "BACOOD - QUIAPO",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "STOP N SHOP",
+     "BWD",
+     "LANDMARK"
+    ],
+    [
+     "STOP AND SHOP",
+     "BWD",
+     "LANDMARK"
+    ],
+    [
+     "MAGSAYSAY",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "STA. MESA",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R16",
+   "code": "T3118",
+   "name": "Divisoria – San Juan",
+   "color": "#8ac926",
+   "path": [
+    "divisoria",
+    "recto",
+    "morayta",
+    "legarda",
+    "stop-shop",
+    "san-juan"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3118 Divisoria – San Juan (San Juan-Kalentong Transport Corp., 7.9 km); Sakay.ph Route Explorer T3118: Recto / N. Reyes, Legarda / Bustillos, Magsaysay Blvd., Old Sta. Mesa, N. Domingo, Pinaglabanan",
+   "description": "Recto, Legarda, Magsaysay Blvd. (Stop n Shop), Old Sta. Mesa, then N. Domingo to Pinaglabanan, San Juan.",
+   "aliases": [
+    [
+     "AVENIDA",
+     "BWD",
+     "ROAD"
+    ],
+    [
+     "SAN JUAN",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - SAN JUAN",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "STA. MESA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "N. DOMINGO",
+     "FWD",
+     "ROAD"
+    ],
+    [
+     "PINAGLABANAN",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R17",
+   "code": "T3229",
+   "name": "Divisoria – Sta. Mesa via R. Magsaysay",
+   "color": "#1982c4",
+   "path": [
+    "divisoria",
+    "recto",
+    "morayta",
+    "legarda",
+    "stop-shop"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3229 Santa Mesa – Divisoria via R. Magsaysay; Moovit line list: 'Divisoria - Sta. Mesa via R. Magsaysay', 'DIVISORIA - STA MESA via CM RECTO'",
+   "description": "Recto, Legarda and Magsaysay Blvd., ending around Stop n Shop / Old Sta. Mesa. Replaces the unverified 'North Harbor – Sta. Mesa' and 'Recto – Stop n Shop' routes.",
+   "aliases": [
+    [
+     "AVENIDA",
+     "BWD",
+     "ROAD"
+    ],
+    [
+     "STA. MESA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "STOP N SHOP",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - STA. MESA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "MAGSAYSAY",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "RECTO",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R18",
+   "code": "(LTFRB list)",
+   "name": "Cubao – Stop & Shop",
+   "color": "#6a4c93",
+   "path": [
+    "cubao",
+    "v-mapa",
+    "stop-shop"
+   ],
+   "source": "Lamudi / LTFRB unconsolidated route list: Cubao – Stop & Shop; Moovit line list: CUBAO-STOPnSHOP; also T250 SSS Village / T286 Parang / T260 Calumpang – Stop & Shop via Aurora; Rome2Rio jeepney results: Calumpang – Stop & Shop via Aurora Blvd. from Cubao to Old Sta. Mesa",
+   "description": "Aurora Blvd. and V. Mapa to Stop n Shop. Many Rizal/Marikina jeepneys also end here.",
+   "aliases": [
+    [
+     "STOP N SHOP",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "STOP AND SHOP",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "CUBAO",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "CUBAO - STOP N SHOP",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "AURORA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "V. MAPA",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R19",
+   "code": "T3228",
+   "name": "Cubao – Recto via España",
+   "color": "#ff595e",
+   "path": [
+    "cubao",
+    "welcome-rotonda",
+    "ust-espana",
+    "morayta"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3228 Cubao – Recto via España; transitfeeds / tripbarker: Cubao – Recto via Espana stops from Aurora / EDSA to España / Nicanor Reyes; Moovit line list: Cubao - Recto via Espana",
+   "description": "E. Rodriguez Sr. Ave., Quezon Ave. to Welcome Rotonda, then España Blvd. past UST to Morayta.",
+   "aliases": [
+    [
+     "RECTO",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "MORAYTA",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "CUBAO",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "CUBAO - RECTO",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "ESPAÑA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "E. RODRIGUEZ",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "UST",
+     "BOTH",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": "España / N. Reyes (Morayta), near Recto LRT-2"
+  },
+  {
+   "id": "R20",
+   "code": "(LTFRB list)",
+   "name": "Cubao – T.M. Kalaw via E. Rodriguez",
+   "color": "#ca6702",
+   "path": [
+    "cubao",
+    "welcome-rotonda",
+    "ust-espana",
+    "morayta",
+    "quiapo",
+    "lawton",
+    "sm-manila",
+    "kalaw"
+   ],
+   "source": "Lamudi / LTFRB unconsolidated route list: Cubao – TM Kalaw via E. Rodriguez; Proj. 4 – TM Kalaw via Cubao, E. Rodriguez (T385); Sakay.ph Route Explorer (stops): T228 Project 2/3 – TM Kalaw stops at T.M. Kalaw, Padre Burgos / Taft, Quezon Blvd., España; backpackingphilippines.com: Kalaw jeeps cross Quezon Bridge to Lawton, Post Office, City Hall, Taft",
+   "description": "E. Rodriguez, España, Lerma and Quiapo, across Quezon Bridge to Lawton and City Hall, then T.M. Kalaw.",
+   "aliases": [
+    [
+     "KALAW",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "T.M. KALAW",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "CUBAO",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "CUBAO - KALAW",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "ESPAÑA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "E. RODRIGUEZ",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "QUIAPO",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "LAWTON",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "CITY HALL",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R21",
+   "code": "T383",
+   "name": "Divisoria – T.M. Kalaw via Jones Bridge",
+   "color": "#bb3e03",
+   "path": [
+    "divisoria",
+    "lawton",
+    "sm-manila",
+    "kalaw"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T383 Divisoria – T.M. Kalaw via Jones Bridge (3.5 km); Group field notes (Dec 2026): SM City Hall jeep loads near McDonald's, Divisoria; at SM City Hall (near the KKK monument) Divisoria jeeps go back north",
+   "description": "Binondo and Jones Bridge to Lawton, City Hall and T.M. Kalaw.",
+   "aliases": [
+    [
+     "KALAW",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "T.M. KALAW",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - KALAW",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "SM CITY HALL",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "JONES BRIDGE",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "LAWTON",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "CITY HALL",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [
+    [
+     "divisoria",
+     "lawton",
+     "Sto. Cristo / Juan Luna – Jones Bridge (Binondo)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R22",
+   "code": "(commuter guides)",
+   "name": "Quiapo – Lawton / T.M. Kalaw",
+   "color": "#005f73",
+   "path": [
+    "quiapo",
+    "lawton",
+    "sm-manila",
+    "kalaw"
+   ],
+   "source": "backpackingphilippines.com: Quiapo – Kalaw jeeps (Quezon Bridge, Lawton, Post Office, City Hall, Lagusnilad, Taft, T.M. Kalaw); Intramuros / City Hall commute guides: Quiapo – Lawton/SM City Hall jeeps; lawschoolnoob.blogspot.com: from Quiapo Church there are jeepneys that go to Kalaw",
+   "description": "Loads on Quezon Blvd. across Quiapo Church, crosses Quezon Bridge to Lawton, City Hall / SM Manila, Taft, then loops at T.M. Kalaw.",
+   "aliases": [
+    [
+     "KALAW",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "T.M. KALAW",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "LAWTON",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "SM CITY HALL",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "CITY HALL",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "QUIAPO",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "QUIAPO - KALAW",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "LAWTON - SM CITY HALL",
+     "BOTH",
+     "TERMINAL"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R23",
+   "code": "T327",
+   "name": "Herbosa/Pritil – P. Guevarra via Tayuman",
+   "color": "#0a9396",
+   "path": [
+    "pritil",
+    "tayuman",
+    "p-guevarra"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code) and LTFRB MC 2020-026: T327 Herbosa/Pritil – P. Guevarra via Tayuman; Sakay.ph Route Explorer (stops): T327 stops at Pritil Public Market (Juan Luna / Tayuman), Jose Abad Santos / Tayuman, to Lacson Ave.; Manila LGU Libreng Sakay route list (Mar 2026): P. Guevarra – Tayuman – Pritil; Group field notes (Dec 2026): Tayuman jeep at Pritil (Petron) goes toward SM San Lazaro",
+   "description": "The Tayuman Street jeepney: Pritil Market (Juan Luna), Tayuman St. under Tayuman LRT, to P. Guevarra / Lacson Ave.",
+   "aliases": [
+    [
+     "P. GUEVARRA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "GUEVARRA",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "SM SAN LAZARO",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "LACSON",
+     "FWD",
+     "ROAD"
+    ],
+    [
+     "PRITIL",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "HERBOSA",
+     "BWD",
+     "ROAD"
+    ],
+    [
+     "PRITIL - P. GUEVARRA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "TAYUMAN",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R24",
+   "code": "T323",
+   "name": "Divisoria – Velasquez (via Pritil)",
+   "color": "#94d2bd",
+   "path": [
+    "divisoria",
+    "pritil",
+    "velasquez"
+   ],
+   "source": "LTFRB MC 2020-026 and nolisoli.ph: Divisoria – Velasquez; Sakay.ph Route Explorer (stops): T323 stops at Tondo Church, N. Zamora, Pritil Public Market (Herbosa), Velasquez / Navarro; Wikimapia: the Velasquez–Divisoria jeep passes through Herbosa (Pritil Market); Manila LGU Libreng Sakay route list (Mar 2026): Divisoria – Velasquez; philippinecatholicchurches.blogspot.com: from Pritil Market ride a jeepney bound to ILAYA, DIVISORIA; Group field notes (Dec 2026): Velasquez / Deca Mall jeep loads near Jollibee Ilaya, Divisoria; Ilaya jeep at Pritil (Petron)",
+   "description": "Divisoria, Tondo Church, N. Zamora, Pritil Market on Herbosa, to Velasquez, Tondo.",
+   "aliases": [
+    [
+     "VELASQUEZ",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DECA",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "ILAYA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - VELASQUEZ",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "PRITIL",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "HERBOSA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "TONDO",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R25",
+   "code": "T3114",
+   "name": "Divisoria – Navotas via H. Lopez",
+   "color": "#3d405b",
+   "path": [
+    "divisoria",
+    "pritil",
+    "navotas"
+   ],
+   "source": "Sakay.ph Route Explorer (stops): T3114 Divisoria-Navotas via H. Lopez — Divisoria Palengke Terminal, Tondo Church, Pritil Public Market (Juan Luna / Tayuman); Tondo Medical Center directions: from Pritil take a Navotas or Gasak jeep; Group field notes (Dec 2026): Navotas jeep loads near Jollibee Ilaya, Divisoria",
+   "description": "Divisoria and Tondo Church, Juan Luna past Pritil Market, then H. Lopez Blvd. to Navotas.",
+   "aliases": [
+    [
+     "NAVOTAS",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "ILAYA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - NAVOTAS",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "H. LOPEZ",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "JUAN LUNA",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "PRITIL",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R26",
+   "code": "T3132",
+   "name": "Divisoria – MCU via Del Mundo, J.A. Santos",
+   "color": "#81b29a",
+   "path": [
+    "divisoria",
+    "monumento"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3132 Divisoria – MCU via Del Mundo, JA Santos (7.3 km, reopened 2020); Rome2Rio Monumento → Recto: Divisoria – MCU via Del Mundo, J.A. Santos",
+   "description": "Abad Santos Avenue through eastern Tondo straight to MCU / Monumento. No stops along the LRT-1 line.",
+   "aliases": [
+    [
+     "MCU",
+     "FWD",
+     "ABBREVIATION"
+    ],
+    [
+     "MONUMENTO",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - MCU",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "ABAD SANTOS",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "J.A. SANTOS",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [
+    [
+     "divisoria",
+     "monumento",
+     "Abad Santos Ave. – Del Mundo (Tondo, not Rizal Avenue)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R27",
+   "code": "T3198",
+   "name": "Divisoria – Sangandaan via Maypajo",
+   "color": "#264653",
+   "path": [
+    "divisoria",
+    "pritil"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T3198 Divisoria – Sangandaan via Maypajo (about 6.2–6.4 km); Moovit line list: 'DIVISORIA - SANGANDAAN' and 'Divisoria - Sangandaan via Maypajo' stop at Puregold Pritil and Tondo Post Office; Group field notes (Dec 2026): Pritil and Sangandaan jeeps load near Dragon 8, Divisoria",
+   "description": "Divisoria, Juan Luna past Pritil Market, then north through Tondo and Maypajo to Sangandaan, Caloocan.",
+   "aliases": [
+    [
+     "SANGANDAAN",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "MAYPAJO",
+     "FWD",
+     "ROAD"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - SANGANDAAN",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "PRITIL",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "JUAN LUNA",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": "Sangandaan, Caloocan (via Maypajo)"
+  },
+  {
+   "id": "R28",
+   "code": "T359",
+   "name": "Bangkusay – Divisoria",
+   "color": "#2a9d8f",
+   "path": [
+    "divisoria",
+    "velasquez"
+   ],
+   "source": "Sakay.ph Route Explorer (stops): T359 Bangkusay-Divisoria runs between Velasquez and Tondo Church via Sta. Maria and Moriones; OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T359 Bangkusay – Divisoria; Manila City Ordinance No. 7956: Bangkusay, Tondo, Divisoria jeepney terminal (Padre Rada / Juan Luna; Dandan cor. Velasquez); Manila LGU Libreng Sakay route list (2026): Bangkusay – Divisoria; Group field notes (Dec 2026): Bangkusay jeep loads near Jollibee Ilaya, Divisoria",
+   "description": "Tondo Church, Moriones and Sta. Maria St. to Velasquez / Bangkusay. Does not pass Pritil Market.",
+   "aliases": [
+    [
+     "BANGKUSAY",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "BANGKUSAY - DIVISORIA",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "MORIONES",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "STA. MARIA",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [
+    [
+     "divisoria",
+     "velasquez",
+     "Tondo Church – Moriones / Sta. Maria (not via Pritil)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R29",
+   "code": "T381",
+   "name": "Divisoria – Libertad via L. Guinto",
+   "color": "#e76f51",
+   "path": [
+    "divisoria",
+    "lawton",
+    "sm-manila",
+    "pedro-gil",
+    "libertad"
+   ],
+   "source": "Sakay.ph trip guide: T381 Divisoria-Libertad (via L Guinto) from Soler St. and Padre Burgos / Anda to Taft / Josefa Llanes Escoda; ph-commute.com: Robinsons Place Manila jeepney routes include Divisoria – Pasay/Taft and Divisoria – Baclaran; Group field notes (Dec 2026): Pedro Gil jeep loads near McDonald's, Divisoria, and passes SM City Hall going south",
+   "description": "Across the river to Lawton and City Hall, then Leon Guinto St. past Pedro Gil (PGH, Robinsons) to Libertad.",
+   "aliases": [
+    [
+     "LIBERTAD",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "PEDRO GIL",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "P. GIL",
+     "FWD",
+     "LANDMARK"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - LIBERTAD",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "L. GUINTO",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "GUINTO",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "CITY HALL",
+     "FWD",
+     "LANDMARK"
+    ]
+   ],
+   "segments": [
+    [
+     "divisoria",
+     "lawton",
+     "Jones Bridge – Padre Burgos / Anda"
+    ],
+    [
+     "sm-manila",
+     "pedro-gil",
+     "Taft – Leon Guinto St. (one block east of Taft)"
+    ],
+    [
+     "pedro-gil",
+     "libertad",
+     "Leon Guinto St. (one block east of Taft)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R30",
+   "code": "T378 / T379",
+   "name": "Baclaran – Blumentritt via Mabini, Sta. Cruz",
+   "color": "#a7c957",
+   "path": [
+    "blumentritt",
+    "tayuman",
+    "recto",
+    "quiapo",
+    "lawton",
+    "baclaran"
+   ],
+   "source": "OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T378 / T379 Baclaran – Blumentritt via Mabini, Sta. Cruz / Quiapo; pdfcoffee LTFRB route list: Blumentritt – Libertad via Sta. Cruz, Mabini; LRT-1 stations guide (user PDF): Baclaran and Sta. Cruz jeeps going south at Tayuman and Blumentritt; Group field notes (Dec 2026): Baclaran jeep at Tayuman",
+   "description": "Rizal Avenue south through Tayuman and Sta. Cruz, Lawton, then Mabini and Harrison to Baclaran.",
+   "aliases": [
+    [
+     "BACLARAN",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "BLUMENTRITT",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "BACLARAN - BLUMENTRITT",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "MABINI",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "STA. CRUZ",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "AVENIDA",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [
+    [
+     "lawton",
+     "baclaran",
+     "A. Mabini / M.H. del Pilar – Harrison (parallel to Taft, skips the Taft stops)"
+    ]
+   ],
+   "start_off": null,
+   "end_off": null
+  },
+  {
+   "id": "R31",
+   "code": "(commuter guides)",
+   "name": "Divisoria – Quiapo via Recto",
+   "color": "#6d597a",
+   "path": [
+    "divisoria",
+    "recto",
+    "quiapo"
+   ],
+   "source": "Wikivoyage (Tondo and San Nicolas): Divisoria-Quiapo jeepneys connect Quiapo via Recto Avenue; OpenStreetMap Wiki, Metro Manila jeepney routes (LTFRB code): T321 Divisoria – Quiapo via Evangelista (another Divisoria – Quiapo route); Group field notes (Dec 2026): Quiapo and Avenida jeeps toward Divisoria",
+   "description": "The short Recto Avenue jeepney between Divisoria and Quiapo.",
+   "aliases": [
+    [
+     "QUIAPO",
+     "FWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVISORIA",
+     "BWD",
+     "TERMINAL"
+    ],
+    [
+     "DIVI",
+     "BWD",
+     "ABBREVIATION"
+    ],
+    [
+     "DIVISORIA - QUIAPO",
+     "BOTH",
+     "TERMINAL"
+    ],
+    [
+     "RECTO",
+     "BOTH",
+     "ROAD"
+    ],
+    [
+     "AVENIDA",
+     "BOTH",
+     "ROAD"
+    ]
+   ],
+   "segments": [],
+   "start_off": null,
+   "end_off": null
+  }
+ ]
+}

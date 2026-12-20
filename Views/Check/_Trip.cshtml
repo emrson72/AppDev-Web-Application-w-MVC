@@ -1,0 +1,40 @@
+@model (SignSakay.Services.Signboards.Trip trip, int dest, bool compact)
+@using SignSakay.Services.Signboards
+@{
+    var t = Model.trip;
+    var (cls, label) = t.Verdict switch
+    {
+        Verdict.Good => ("yes", "Takes you there"),
+        Verdict.Wrong => ("no", "Going the other way"),
+        _ => ("no", "Doesn't reach it"),
+    };
+}
+<div class="trip">
+    <div class="trip-head">
+        <span class="route-tag"><i style="background:@t.Route.Color"></i>@t.Route.Name</span>
+        <span class="reach @cls">@label</span>
+    </div>
+    <p class="small muted" style="margin:-4px 0 10px">Heading to <b>@t.Toward</b>@(t.Route.LtfrbCode != null ? $" · LTFRB {t.Route.LtfrbCode}" : "")</p>
+    @if (!Model.compact)
+    {
+        <ol class="timeline">
+            @foreach (var g in t.Legs)
+            {
+                if (g.Type == "road") { <li class="road"><i>Takes another road: @g.Name</i></li> }
+                else if (g.Type == "off") { <li class="off"><b>@g.Name</b><div class="lm">End of the route</div></li> }
+                else
+                {
+                    <li class="@(g.StopId == Model.dest ? "dest" : "")"><b>@g.Name</b>@if (g.StopId == Model.dest) { <span class="get-off">Get off here</span> }
+                        @if (g.Landmarks.Count > 0) { <div class="lm">@string.Join(" · ", g.Landmarks.Select(l => l.WalkMinutes > 2 ? $"{l.Name} ({l.WalkMinutes} min walk)" : l.Name))</div> }</li>
+                }
+            }
+        </ol>
+        @if (t.Fare != null)
+        {
+            <div class="fare-row"><span>Estimated fare</span><b>₱@t.Fare.Value.ToString("0")</b></div>
+            <p class="small muted" style="margin:.2rem 0 0">Traditional jeepney: ₱@t.FareMin?.ToString("0") for the first 4 km + ₱2 per km after. An estimate, not the official fare matrix.</p>
+        }
+    }
+    @if (t.Verdict == Verdict.Wrong) { <p class="miss">This jeepney is heading to @t.Toward, away from your destination.</p> }
+    @if (t.Verdict == Verdict.Miss) { <p class="miss">This jeepney goes to @t.Toward and never reaches your destination.</p> }
+</div>

@@ -1,0 +1,37 @@
+@model RouteEditViewModel
+@{
+    ViewData["Title"] = Model.RouteId == 0 ? "New route" : "Edit " + Model.Code;
+    var stops = (List<Stop>)ViewBag.Stops;
+}
+<p><a asp-action="@(Model.RouteId == 0 ? "Index" : "Details")" asp-route-id="@Model.RouteId">‹ Back</a></p>
+<h1>@(Model.RouteId == 0 ? "Add a route" : "Edit " + Model.Code)</h1>
+<form method="post" asp-action="Save">
+    <div asp-validation-summary="All" class="validation-summary-errors"></div>
+    <input type="hidden" asp-for="RouteId" />
+    <div class="field"><label asp-for="Code"></label><input asp-for="Code" placeholder="R18" autocapitalize="characters" /></div>
+    <div class="field"><label asp-for="Name"></label><input asp-for="Name" placeholder="Recto – V. Mapa" /></div>
+    <div class="field"><label asp-for="LtfrbCode"></label><input asp-for="LtfrbCode" /></div>
+    <div class="card">
+        <h2 style="margin-top:0">Stops in order (first to last)</h2>
+        <p class="small muted">FWD = toward the last stop, BWD = back toward the first.</p>
+        <ol id="path-editor" class="path-editor">
+            @foreach (var sid in Model.Path.Count >= 2 ? Model.Path : Model.Path.Concat(Enumerable.Repeat(0, 2 - Model.Path.Count)).ToList())
+            {
+                <li><select name="Path"><option value="0">— choose a stop —</option>
+                    @foreach (var s in stops) { <option value="@s.StopId" selected="@(s.StopId == sid)">@s.Name</option> }</select>
+                    <button type="button" data-up>↑</button><button type="button" data-down>↓</button><button type="button" data-remove>✕</button></li>
+            }
+        </ol>
+        <template id="path-row"><li><select name="Path"><option value="0">— choose a stop —</option>
+            @foreach (var s in stops) { <option value="@s.StopId">@s.Name</option> }</select>
+            <button type="button" data-up>↑</button><button type="button" data-down>↓</button><button type="button" data-remove>✕</button></li></template>
+        <button type="button" id="add-place" class="btn btn-ghost btn-small">+ Add stop</button>
+    </div>
+    <div class="field"><label asp-for="StartOff"></label><input asp-for="StartOff" placeholder="North Harbor" /></div>
+    <div class="field"><label asp-for="EndOff"></label><input asp-for="EndOff" /></div>
+    <div class="field"><label asp-for="EstimatedFare"></label><input asp-for="EstimatedFare" type="number" step="0.25" min="0" inputmode="decimal" /></div>
+    <label class="check-row field"><input asp-for="RecalculateFare" /> Recalculate the fare from the stops (₱14 first 4 km + ₱2/km)</label>
+    <div class="field"><label asp-for="Description"></label><textarea asp-for="Description" rows="3"></textarea></div>
+    <div class="field"><label asp-for="Color"></label><input asp-for="Color" type="color" /></div>
+    <button class="btn btn-pink">Save route</button>
+</form>

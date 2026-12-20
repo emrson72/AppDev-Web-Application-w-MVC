@@ -1,0 +1,67 @@
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    var a = ViewContext.RouteData.Values["action"]?.ToString();
+    string On(string ctrl, string? act = null) => c == ctrl && (act == null || a == act) ? "on" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="~/manifest.webmanifest" />
+    <link rel="icon" href="~/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="~/icons/icon-192.png" />
+    <meta name="theme-color" content="#1d2433" />
+    <title>@(ViewData["Title"] is string t ? t + " · " : "")SignSakay</title>
+    <link rel="preload" href="~/fonts/Anton.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="~/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>
+        // Before the page paints: show the loading screen only once per visit.
+        try { if (sessionStorage.getItem("signsakay-splash")) document.documentElement.classList.add("no-splash"); } catch (e) {}
+    </script>
+    <style>.no-splash #splash { display: none; }</style>
+</head>
+<body class="@(ViewData["BodyClass"])">
+@if (ViewData["Splash"] is true)
+{
+    <div id="splash" class="splash" role="status" aria-live="polite">
+        <div class="splash-inner">
+            <div class="splash-logo"><span>SignSakay</span></div>
+            <svg id="splash-map" class="splash-map" aria-hidden="true"></svg>
+            <p class="splash-msg" id="splash-msg">Loading the jeepney routes…</p>
+            <div class="splash-bar"><i id="splash-bar"></i></div>
+            <button type="button" class="splash-skip" id="splash-skip">Skip</button>
+        </div>
+    </div>
+}
+<header class="topbar">
+    <a class="brand" asp-controller="Home" asp-action="Index">
+        <span class="brand-board">SignSakay</span>
+        <span class="brand-sub">Jeepney signboard checker, Manila</span>
+    </a>
+</header>
+<main>
+    @RenderBody()
+</main>
+<nav class="tabbar" aria-label="Sections">
+    <a class="@On("Home", "Index")" asp-controller="Home" asp-action="Index"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a class="@On("Check")" asp-controller="Check" asp-action="Index"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="10" rx="2"/><path d="M7 11h10M6 16v3M18 16v3"/></svg>Check</a>
+    <a class="@On("Routes")" asp-controller="Routes" asp-action="Index"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>Routes</a>
+    <a class="@On("Home", "About")" asp-controller="Home" asp-action="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</a>
+</nav>
+<footer class="foot">
+    Advisory only. SignSakay reads signboards against a simplified map of validated jeepney routes (LTFRB route list, Sakay.ph, Moovit, Rome2Rio, commuter guides).
+    Routes change, so always confirm with the driver. ·
+    <a asp-controller="Routes" asp-action="Index">Routes &amp; sources</a> ·
+    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
+</footer>
+<script src="~/js/ph-map.js" asp-append-version="true"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script>if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("@Url.Content("~/sw.js")").catch(() => {});</script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,37 @@
+@model Stop
+@{ ViewData["Title"] = Model.StopId == 0 ? "New stop" : Model.Name; }
+<p><a asp-action="Index">‹ Stops</a></p>
+<h1>@(Model.StopId == 0 ? "Add a stop" : Model.Name)</h1>
+<form method="post" asp-action="Save" class="mt">
+    <div asp-validation-summary="All" class="validation-summary-errors"></div>
+    <input type="hidden" asp-for="StopId" /><input type="hidden" asp-for="Code" />
+    <div class="field"><label asp-for="Name"></label><input asp-for="Name" /></div>
+    <div class="field"><label asp-for="GroupName"></label><input asp-for="GroupName" placeholder="Sta. Mesa" /></div>
+    <div class="field"><label asp-for="Area"></label><input asp-for="Area" /></div>
+    <div class="stat-grid">
+        <div class="field"><label asp-for="MapX"></label><input asp-for="MapX" type="number" inputmode="numeric" /></div>
+        <div class="field"><label asp-for="MapY"></label><input asp-for="MapY" type="number" inputmode="numeric" /></div>
+        <div class="field"><label asp-for="Latitude"></label><input asp-for="Latitude" type="number" step="0.000001" inputmode="decimal" /></div>
+        <div class="field"><label asp-for="Longitude"></label><input asp-for="Longitude" type="number" step="0.000001" inputmode="decimal" /></div>
+    </div>
+    <p class="small muted">Map X/Y place the stop on the schematic map. Latitude/longitude are for "use my location" and fares.</p>
+    <label class="check-row field"><input asp-for="IsActive" /> Active (offered to commuters)</label>
+    <button class="btn btn-pink">Save stop</button>
+</form>
+@if (Model.StopId != 0)
+{
+    <div class="card mt">
+        <h2 style="margin-top:0">Landmarks</h2>
+        @foreach (var l in Model.Landmarks.OrderBy(l => l.WalkMinutes))
+        {
+            <div class="list-row"><span class="grow">@l.Name <span class="small muted">· @l.WalkMinutes min walk</span></span>
+                <form method="post" asp-action="DeleteLandmark" asp-route-id="@l.LandmarkId" class="inline" onsubmit="return confirm('Delete this landmark?');"><button class="link-btn danger">Delete</button></form></div>
+        }
+        <form method="post" asp-action="AddLandmark" class="mt-s">
+            <input type="hidden" name="stopId" value="@Model.StopId" />
+            <div class="field"><label>New landmark</label><input name="name" placeholder="PUP Main Building" /></div>
+            <div class="field"><label>Walk (minutes)</label><input name="walkMinutes" type="number" value="2" min="0" max="60" inputmode="numeric" /></div>
+            <button class="btn btn-ghost">Add landmark</button>
+        </form>
+    </div>
+}

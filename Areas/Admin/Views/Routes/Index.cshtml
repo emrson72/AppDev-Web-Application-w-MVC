@@ -1,0 +1,17 @@
+@model List<JeepneyRoute>
+@{ ViewData["Title"] = "Routes"; }
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>Routes</h1>
+    <a class="btn btn-pink btn-small" asp-action="Create">+ Add</a></div>
+<div class="card">
+@foreach (var r in Model)
+{
+    <a class="list-row" asp-action="Details" asp-route-id="@r.RouteId">
+        <span class="route-code" style="background:@r.Color">@r.Code</span>
+        <span class="grow"><b>@r.Name</b><br />
+            <span class="small muted">@string.Join(" › ", r.RouteStops.OrderBy(x => x.SequenceNo).Select(x => x.Stop!.Name))</span><br />
+            <span class="tag @(r.IsActive ? "tag-on" : "tag-off")">@(r.IsActive ? "active" : "inactive")</span>
+            <span class="tag">@r.Aliases.Count signboard texts</span>
+            @if (r.EstimatedFare != null) { <span class="tag tag-yellow">₱@r.EstimatedFare?.ToString("0")</span> }</span>
+    </a>
+}
+</div>
